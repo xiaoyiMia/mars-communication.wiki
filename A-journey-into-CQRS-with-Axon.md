@@ -121,4 +121,13 @@ public class RegistrationProcessManager {
 By default, a new saga is only started if no suitable existing saga (of the same type) can be found. You can also force the creation of a new saga instance by setting the forceNew property on the @StartSaga annotation to true.
 
 `@StartSaga` annotation indicates this method is a start point of this Saga, and `associationProperty = "orderId"` makes this Saga initiate instance based on the `orderId`. This means that one order will have on Sage instance.
-`CommandGateway` provide methods helping us to push commands into the CommandBus managed by Axon.
+`CommandGateway` provides methods helping us to push commands into the CommandBus managed by Axon.
+
+### Thinking
+Why do we need this `Registration Process Manager`?
+We could let the Order aggregate handling the events like `ReservationAccepted` or `PaymjentSucceed` directly. But again, in that way, Order aggregate is coupled with seat reservation and payment. Considering the booking process could be extremely complex, it's better to have a third component to handle all the logic that involves other aggregates.
+
+### What't next
+After we implemented the very basic logic of push and handle commands and events, we could try to [run our application on a server](https://github.com/xiaoyiMia/mars-communication/wiki/Deploy-applications-to-AxonServer).
+
+looking at the project now, it's definitely not a micro-services, all the business logic is coupled. Let's decouple them and [split them into different services](https://github.com/xiaoyiMia/mars-communication/wiki/The-architecture-of-micro-services).
