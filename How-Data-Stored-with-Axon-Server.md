@@ -5,12 +5,12 @@ By using the spring boot starter, we can config H2 DB to store this information.
 
 ## TOKEN_ENTRY Table
 This table stores configuration information.
-
+![TOKEN_ENTRY Table Data Example](https://github.com/xiaoyiMia/mars-communication/blob/develop/src/main/resources/token_entry_table.JPG)
 Once an event (requires a saga) has been processed, the `token` value of the saga processor will be updated.
 
 ## ASSOCIATION_VALUE_ENTRY Table
 This table stores saga instance-related information.
-
+![ASSOCIATION_VALUE_ENTRY Table Data Example](https://github.com/xiaoyiMia/mars-communication/blob/develop/src/main/resources/association_value_entry_table.JPG)
 ASSOCIATION_KEY and ASSOCIATION_VALUE is the information we provided for each Sage Event Handler
 ```
 @SagaEventHandler(associationProperty = "reservationId")
@@ -19,10 +19,12 @@ public void handler(ReservationAcceptedEvent message)
 The records stored in this table will be deleted after a saga's lifecycle ends.
 
 ## SAGA_ENTRY
+![SAGA_ENTRY Table Data Example](https://github.com/xiaoyiMia/mars-communication/blob/develop/src/main/resources/saga_entry_table.JPG)
+Same as the ASSOCIATION_VALUE_ENTRY table, the records stored in this table will be deleted after a saga's lifecycle ends.
 
 # Axon Server's Event Storage
 By default, the events information is stored under the `data/default` folder, and we could use Axon Server Console to retrieve events.
-
+![Event Data Example](https://github.com/xiaoyiMia/mars-communication/blob/develop/src/main/resources/event_data.JPG)
 The `aggregateIdentifier` is the ID of the aggregate that creates the event.
 
 ## follow up questions
