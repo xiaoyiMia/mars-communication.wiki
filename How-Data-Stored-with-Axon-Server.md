@@ -1,0 +1,28 @@
+With Axon Server, by default, data is stored in two places: A configured DB to store aggregates and sagas, and Axon Server's Event Storage to store events.
+
+# Store Aggregates and Sagas
+By using the spring boot starter, we can config H2 DB to store this information. By default, there will be 3 tables created: ASSOCIATION_VALUE_ENTRY, SAGA_ENTRY, and TOKEN_ENTRY.
+
+## TOKEN_ENTRY Table
+This table stores configuration information.
+
+## ASSOCIATION_VALUE_ENTRY Table
+This table stores saga instance-related information.
+
+ASSOCIATION_KEY and ASSOCIATION_VALUE is the information we provided for each Sage Event Handler
+```
+@SagaEventHandler(associationProperty = "reservationId")
+public void handler(ReservationAcceptedEvent message)
+```
+
+The records stored in this table will be deleted after a saga's lifecycle ends.
+
+# Axon Server's Event Storage
+By default, the events information is stored under the `data/default` folder, and we could use Axon Server Console to retrieve events.
+
+The `aggregateIdentifier` is the ID of the aggregate that creates the event.
+
+## follow up questions
+* Where is command information stored?
+* What's the `traceId` and the `correlationId` in an event record?
+* How does the event processor know which saga instance should be used when sending an event?
