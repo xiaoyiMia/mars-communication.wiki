@@ -32,3 +32,4 @@ The `aggregateIdentifier` is the ID of the aggregate that creates the event.
   * It should be related to something stored in the H2 DB (might be TOKEN_ENTRY) since commands information cannot be found after the application server shuts down.
 * What's the `traceId` and the `correlationId` in an event record?
 * How does the event processor know which saga instance should be used when sending an event?
+* Will a Saga instance and its related objects' instances be cleaned up from memory before it reaches the end state? If not, what happens if there is a high volume and thousands of sagas need to be created per second? (Could try with concurrent testing. Using Jmeter?)
